@@ -1,0 +1,226 @@
+
+{{#or banners.bottom theme_settings.instantload}}
+<div class="container">
+    {{#if settings.data_tag_enabled}}
+        <div class="banners--bottom" data-banner-location="bottom">
+            {{#each (limit banners.bottom_metadata 1)}}
+                <div class="banner" data-event-type="promotion" data-entity-id="{{this.id}}" data-name="{{this.banner-name}}" data-position="{{this.location}}" data-name="{{this.banner-name}}">
+                    <div data-event-type="promotion-click">
+                        {{{this.content}}}
+                    </div>
+                </div>
+            {{/each}}
+        </div>
+    {{else}}
+        <div class="banners--bottom" data-banner-location="bottom">
+            <div class="banner">
+                {{{limit banners.bottom 1}}}
+            </div>
+        </div>
+    {{/if}}
+</div>
+{{/or}}
+
+{{{region name="footer_before"}}}
+{{{region name="footer_before--global"}}}
+
+{{#and settings.show_newsletter_box theme_settings.footer_show_newsletter}}
+    {{> components/beautify/section-home-newsletter}}
+{{/and}}
+{{{region name="footer_below_newsletter"}}}
+{{{region name="footer_below_newsletter--global"}}}
+
+<footer class="footer" role="contentinfo">
+    <h2 class="is-srOnly">{{lang 'footer.footer_start'}}</h2>
+    <div class="container">
+        <section class="footer-info">
+
+            {{#if theme_settings.footer_show_aboutus}}
+                <article class="footer-info-col footer-info-col--about" data-section-type="storeInfo">
+                    {{#if theme_settings.footer_show_logo}}
+                        <h3 class="footer-info-heading">
+                            <a href="{{urls.home}}" data-instantload='{"page":"home"}'>
+                                {{#if settings.store_logo.image}}
+                                    {{#if theme_settings.logo_size '===' 'original'}}
+                                        <img class="footer-logo-image-unknown-size" src="{{getImage settings.store_logo.image 'logo_size'}}" alt="{{settings.store_logo.title}}" title="{{settings.store_logo.title}}">
+                                    {{else}}
+                                        <div class="footer-logo-image-container">
+                                            <img class="footer-logo-image" src="{{getImage settings.store_logo.image 'logo_size'}}" srcset="{{getImageSrcset settings.store_logo.image 1x=theme_settings.logo_size 2x=(concat (multiply (first (split theme_settings.logo_size 'x')) 2) 'w')}}" alt="{{settings.store_logo.title}}" title="{{settings.store_logo.title}}">
+                                        </div>
+                                    {{/if}}
+                                {{else}}
+                                    <span class="footer-logo-text">{{settings.store_logo.title}}</span>
+                                {{/if}}
+                            </a>
+                        </h3>
+                    {{/if}}
+                    {{{region name="footer_below_logo--global"}}}
+
+                    {{#if theme_settings.footer_show_contact}}
+                        <ul class="footer-info-list">
+                            <li class="_address">
+                                <address>
+                                    Av. Industrias Pte 1200
+                                    <br/>
+                                    Col. Bella Vista
+                                    <br/>
+                                    Monterrey, Nuevo León, México,
+                                    <br/>
+                                    C.P. 64410
+                                </address>
+                            </li>
+                            {{#if settings.phone_number}}
+                                <li class="_phone"><a href="tel:{{settings.phone_number}}">{{lang 'footer.call_us' phone_number=settings.phone_number}}</a></li>
+                            {{/if}}
+                            <!-- {{#if theme_settings.footer_email}}
+                                <li class="_mail"><a href="mailto:{{theme_settings.footer_email}}">¿Necesitas soporte técnico?</a></li>
+                            {{else if in_development}}
+                                <li class="_mail"><a href="mailto:help@mydomain.com">¿Necesitas soporte técnico?</a></li>
+                            {{/if}} -->
+                            <li class="_mail"><a href="mailto:help@mydomain.com">¿Necesitas soporte técnico?</a></li>
+                        </ul>
+                    {{/if}}
+
+                    {{#if theme_settings.social_icon_placement_bottom}}
+                        {{> components/common/social-links style="alt"}}
+                    {{/if}}
+
+                    {{{region name="footer_below_col1--global"}}}
+                </article>
+            {{/if}}
+
+
+            {{#if theme_settings.footer_show_pages '>' -2}}
+                <article class="footer-info-col" data-section-type="footer-webPages">
+                    <h3 class="footer-info-heading">Productos</h3>
+                    <ul class="footer-info-list">
+                        <li><a href="/color-y-recubrimientos/pigmentos-y-colorantes/">Pigmentos y Colorantes</a></li>
+                        <li><a href="/color-y-recubrimientos/resinas/">Resinas</a></li>
+                        <li><a href="/color-y-recubrimientos/aditivos/">Aditivos</a></li>
+                        <li><a href="/color-y-recubrimientos/cargas/">Cargas</a></li>
+                        <li><a href="/metalmecanica/">Metalmecánica</a></li>
+                        <!-- {{#if theme_settings.footer_show_pages '>' -1}}
+                            {{#each (limit pages theme_settings.footer_show_pages)}}
+                                <li>
+                                    <a href="{{url}}">{{name}}</a>
+                                </li>
+                            {{/each}}
+                        {{else}}
+                            {{#each pages}}
+                                <li>
+                                    <a href="{{url}}">{{name}}</a>
+                                </li>
+                            {{/each}}
+                        {{/if}} -->
+                        <!-- <li>
+                            <a href="{{urls.sitemap}}">{{lang 'sitemap.page_title'}}</a>
+                        </li> -->
+                    </ul>
+                    {{{region name="footer_below_col2--global"}}}
+                </article>
+            {{/if}}
+
+            {{#if theme_settings.footer_shop_by_brand}}
+                <article class="footer-info-col footer-info-col--brands" data-section-type="footer-brands">
+                    <h3 class="footer-info-heading">Mercados</h3>
+                    <ul class="footer-info-list">
+                        <li><a href="/mercados/pinturas/">Pinturas</a></li>
+                        <li><a href="/mercados/tintas/">Tintas</a></li>
+                        <li><a href="/mercados/detergentes/">Detergentes</a></li>
+                        <li><a href="/mercados/adhesivos/">Adhesivos</a></li>
+                        <li><a href="/mercados/agro/">Agro</a></li>
+                        <li><a href="/mercados/construccion/">Construcción</a></li>
+                        <li><a href="/mercados/aceites-y-lubricantes/">Aceites y Lubricantes</a></li>
+                        <li><a href="/mercados/madera/">Madera</a></li>
+                        <li><a href="/mercados/plasticos/">Plásticos</a></li>
+                        <!-- {{#each (limit shop_by_brand theme_settings.footer_shop_by_brand)}}
+                            <li>
+                                <a href="{{url}}">{{name}}</a>
+                            </li>
+                        {{/each}}
+                        <li><a href="{{urls.brands}}">{{lang 'common.view_all'}}</a></li> -->
+                    </ul>
+                    {{{region name="footer_below_col3--global"}}}
+                </article>
+            {{/if}}
+
+            {{#if theme_settings.footer_show_categories '>' -1}}
+                <article class="footer-info-col" data-section-type="footer-categories">
+                    <h3 class="footer-info-heading">Navegación</h3>
+                    <ul class="footer-info-list">
+                        <li><a href="#">Empresa</a></li>
+                        <li><a href="#">Proveedores</a></li>
+                        <li><a href="#">Empleos</a></li>
+                        <li><a href="#">Términos y condiciones</a></li>
+                        <li><a href="#">Aviso de Privacidad</a></li>
+                        <li><a href="/contacto/">Contacto</a></li>
+                        <!-- {{#if theme_settings.footer_show_categories '>' 0}}
+                            {{#each (limit categories theme_settings.footer_show_categories)}}
+                                <li>
+                                    <a href="{{url}}">{{name}}</a>
+                                </li>
+                            {{/each}}
+                        {{else}}
+                            {{#each categories}}
+                                <li>
+                                    <a href="{{url}}">{{name}}</a>
+                                </li>
+                            {{/each}}
+                        {{/if}} -->
+                    </ul>
+                    {{{region name="footer_below_col4--global"}}}
+                </article>
+            {{/if}}
+        </section>
+        {{{region name="footer_below_columns--global"}}}
+    </div>
+
+    <div class="footer-copyright">
+        <div class="border-colors-top">
+            <div class="_violet"></div>
+            <div class="_blue"></div>
+            <div class="_green"></div>
+            <div class="_yellow"></div>
+            <div class="_orange"></div>
+            <div class="_red"></div>
+        </div>
+        <div class="container">
+            {{> components/beautify/footer-icons}}
+            {{> components/common/payment-icons}}
+
+            <div class="powered-by">
+                <div class="_col">
+                    {{#if theme_settings.show_copyright_footer}}
+                        &copy; <span id="copyright_year"></span> Pyosa
+                        <br/>
+                        Design by Edgebound 
+                        <script nonce="{{nonce}}">
+                            document.getElementById("copyright_year").innerHTML = new Date().getFullYear();
+                        </script>
+                    {{/if}}
+                    {{#if theme_settings.show_powered_by}}
+                        <br>{{lang 'footer.powered_by'}} <a href="http://bigcommerce.com" rel="nofollow">BigCommerce</a>. Theme designed by <a href="https://papathemes.com" rel="nofollow">Papathemes</a>.
+                    {{/if}}
+                </div>
+                <div class="_col">
+                    {{{region name="footer_copyright--global"}}}
+                    {{!--
+                    {{#if in_development}}
+                        <img class="_img lazyload" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='137' height='40'%3E%3C/svg%3E" data-src="//via.placeholder.com/137x40" data-sizes="auto" width="137" height="40" alt="I Love Shopping">
+                    {{/if}}
+                    --}}
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+{{{region name="footer_bottom--global"}}}
+
+{{#if page_type 'product'}}
+    <script src="{{cdn 'assets/js/theme/custom-scripts/showHideTabsProuct.js'}}"></script>
+    <script src="{{cdn 'assets/js/theme/custom-scripts/hideBtnQuote.js'}}"></script>
+    <script type="module" src="{{cdn 'assets/js/theme/custom-scripts/pdf-pdp.js'}}"></script>
+    <script type="module" src="{{cdn 'assets/js/theme/custom-scripts/showHideBulkPricingTable.js'}}"></script>
+{{/if}}
+<script src="{{cdn '/assets/js/theme/custom-scripts/quickView.js'}}"></script>
