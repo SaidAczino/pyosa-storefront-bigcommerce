@@ -45,7 +45,7 @@
     "cart": {
         "continue_shopping": "Haga clic aquí para continuar comprando",
         "login_to_checkout": "Inicie sesión para proceder al pago",
-        "items":  "{NUM, plural, =0{(0 artículos)} uno {(# artículo)} otro {(# artículos)}}",
+        "items":  "{NUM, plural, =0{(0 kilos)} uno {(# kilo)} otro {(# kilos)}}",
         "checkout": {
             "address": {
                 "multiple": "Pagar con varias direcciones",
@@ -72,7 +72,7 @@
             "checkout_multiple": "o finalizar compra con varias direcciones",
             "view_cart": "Ver carrito"
         },
-        "label": "Tu carrito ({quantity, plural, one {# artículo} other {# artículos}})",
+        "label": "Tu carrito ({quantity, plural, one {# kilo} other {# kilos}})",
         "is_empty": "Tu carrito está vacío",
         "invalid_entry_message": "[ENTRY] no es una entrada válida",
         "coupon_code": "Código de cupón",
@@ -133,8 +133,8 @@
             "preview": "Vista previa"
         },
         "added_to_cart": {
-            "what_next": "De acuerdo, se han añadido {num_products, plural, one {1 artículo} other {# artículos}} a tu carrito. ¿Qué sigue?",
-            "your_cart_contains": "Tu carrito contiene {num_products, plural, one {1 artículo} other {# artículos}}",
+            "what_next": "De acuerdo, se han añadido {num_products, plural, one {1 kilo} other {# kilos}} a tu carrito. ¿Qué sigue?",
+            "your_cart_contains": "Tu carrito contiene {num_products, plural, one {1 kilo} other {# kilos}}",
             "proceed_to_checkout": "Finalizar compra",
             "order_subtotal": "Subtotal del pedido",
             "continue_shopping": "Continuar comprando",

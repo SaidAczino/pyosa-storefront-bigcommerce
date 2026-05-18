@@ -13,6 +13,17 @@
 {{/partial}}
 
 {{#partial "page"}}
+<script src="https://checkout-sdk.bigcommerce.com/v1/loader.js"></script>
+<script>
+        const initSdk = async () => {
+            window.module = await checkoutKitLoader.load('checkout-sdk');
+            window.service = module.createCheckoutService();
+            window.state = await service.loadCheckout('{{{ checkout.id }}}');
+        };
+        initSdk();
+</script>
+
+
 <header class="checkoutHeader optimizedCheckout-header">
     <div class="checkoutHeader-content">
         <h1 class="is-srOnly">{{lang 'checkout.title'}}</h1>

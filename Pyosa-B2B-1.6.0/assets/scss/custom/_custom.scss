@@ -44,13 +44,26 @@ header.header.sticky-header-loaded{
     }
     .beautify__topHeader{
         .container{
+            ._contact{
+                a{
+                    font-weight: 400;
+                }
+            }
+            ._announce{
+                p{
+                    font-weight: 400;
+                }
+            }
             ._user{
                 ._currency{
+                    font-weight: 400;
                     .codeCurrencyUsd{
                         color: var(--green-primary);
+                        font-weight: 400;
                     }
                     .codeCurrencyMxn{
                         color: var(--green-primary);
+                        font-weight: 400;
                     }
                 }
             }
@@ -84,6 +97,9 @@ header.header.sticky-header-loaded{
     }
     #menu{
         #bf-fix-menu-mobile{
+            @media (min-width: 801px) {
+                margin-top: 15px;
+            }
             .navPages{
                 .navPages-list{
                     .navPages-item.navPages-item--standard{
@@ -120,11 +136,30 @@ header.header.sticky-header-loaded{
     }
 }
 @media (min-width: 801px) {
+    #bf-fix-menu-mobile{
+        max-width: 77.625rem;
+        padding: 0 2.25rem;
+    }
     .navPages{
-        justify-content: space-evenly;
+        // justify-content: space-evenly;
+        justify-content: space-between;
     }
     .navPages-list--user.new-pages-block{
         display: block;
+    }
+    #bf-fix-menu-mobile > nav > ul:nth-child(2) > li:nth-child(1) > a.navPages-action.has-subMenu{
+        padding-left: 0;
+    }
+    #bf-fix-menu-mobile > nav > ul.navPages-list.navPages-list--user.new-pages-block > li:nth-child(3) > a{
+        padding-right: 0;
+    }
+    #topOfPage > header > div.beautify__mainHeader._hasImg._left > div.container{
+        align-items: end;
+    }
+}
+@media (min-width: 1680px) {
+    #bf-fix-menu-mobile{
+        padding: 0;
     }
 }
 @media (max-width: 1260px) {
@@ -181,6 +216,13 @@ div[data-content-region="footer_before--global"]{
     .container{
         .footer-info{
             .footer-info-col.footer-info-col--about{
+                .footer-info-heading{
+                    a{
+                        .footer-logo-image-container{
+                            max-width: 90px;
+                        }
+                    }
+                }
                 .footer-info-list{
                     li._mail{
                         a{
@@ -199,6 +241,7 @@ div[data-content-region="footer_before--global"]{
         }
     }
     .footer-copyright{
+        margin-top: 12px;
         .border-colors-top{
             display: flex;
             height: 8px;
@@ -236,6 +279,9 @@ div[data-content-region="footer_before--global"]{
         }
         .footer-payment-icons{
             order: 3;
+            .logo-spei{
+                width: 100px;
+            }
         }
         .powered-by{
             ._col:first-child{
@@ -270,12 +316,12 @@ div[data-content-region="footer_before--global"]{
                                         border: none;
                                         ._imgContainer{
                                             img{
-                                                border-top-left-radius: 50px;
-                                                border-top-right-radius: 50px;
+                                                border-top-left-radius: 25px;
+                                                border-top-right-radius: 25px;
                                             }
                                         }
                                         ._body{
-                                            border: 1px solid var(--black-primary);
+                                            border: 1px solid #909090;
                                             border-top: none;
                                         }
                                     }
@@ -318,12 +364,12 @@ div[data-content-region="footer_before--global"]{
                                         border: none;
                                         ._imgContainer{
                                             img{
-                                                border-top-left-radius: 50px;
-                                                border-top-right-radius: 50px;
+                                                border-top-left-radius: 25px;
+                                                border-top-right-radius: 25px;
                                             }
                                         }
                                         ._body{
-                                            border: 1px solid black;
+                                            border: 1px solid #909090;
                                             border-top: none;
                                         }
                                     }
@@ -339,12 +385,12 @@ div[data-content-region="footer_before--global"]{
                                         border: none;
                                         ._imgContainer{
                                             img{
-                                                border-top-left-radius: 50px;
-                                                border-top-right-radius: 50px;
+                                                border-top-left-radius: 25px;
+                                                border-top-right-radius: 25px;
                                             }
                                         }
                                         ._body{
-                                            border: 1px solid black;
+                                            border: 1px solid #909090;
                                             border-top: none;
                                         }
                                     }
@@ -360,12 +406,12 @@ div[data-content-region="footer_before--global"]{
                                         border: none;
                                         ._imgContainer{
                                             img{
-                                                border-top-left-radius: 50px;
-                                                border-top-right-radius: 50px;
+                                                border-top-left-radius: 25px;
+                                                border-top-right-radius: 25px;
                                             }
                                         }
                                         ._body{
-                                            border: 1px solid black;
+                                            border: 1px solid #909090;
                                             border-top: none;
                                         }
                                     }
@@ -423,6 +469,27 @@ div[data-content-region="footer_before--global"]{
                     #sd-image-f6796e5d-06e8-48d2-87d1-4eb9eac2dd5b{
                         img{
                             width: 140px;
+                        }
+                    }
+                }
+            }
+            .beautify__section{
+                &.beautify__recentBlog{
+                    .container{
+                        ._list{
+                            ._item{
+                                ._blog{
+                                    ._blog-post-figure{
+                                        ._blog-thumbnail{
+                                            a{
+                                                img{
+                                                    border-radius: 15px;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -504,7 +571,27 @@ div[data-content-region="footer_before--global"]{
                             .productView-beforeAlsoBought{
                                 .productView-details{
                                     .productView-product{
+                                        .productView-info.productView-info__important{
+                                            .productView-info-name{
+                                                color: var(--black-primary);
+                                            }
+                                            .productView-info-value{
+                                                color: var(--black-primary);
+                                            }
+                                        }
                                         .productView-price{
+                                            .price-section.price-section--withoutTax{
+                                                .price.price--withoutTax.price--main{
+                                                    color: var(--black-primary);
+                                                    color: var(--green-primary);
+                                                    &._hasSale{
+                                                        background-color: var(--white-primary);
+                                                        color: var(--green-primary);
+                                                        padding: 0;
+                                                        margin-left: -12px;
+                                                    }
+                                                } 
+                                            }
                                             .price-section.price-section--withTax{
                                                 .price.price--withTax.price--main{
                                                     &._hasSale{
@@ -530,7 +617,7 @@ div[data-content-region="footer_before--global"]{
                                                         margin-left: -30px;                                                        
                                                     }                                                    
                                                     .modal-header-title {
-                                                        font-size: 14px;
+                                                        font-size: 16px;
                                                         font-weight: bold;
                                                         color: var(--green-primary);
                                                         border-bottom: 1px solid #31A480;
@@ -563,7 +650,7 @@ div[data-content-region="footer_before--global"]{
                                                         padding: 10px 15px;
                                                     }                                                    
                                                     .__paragraph {
-                                                        font-size: 9px;
+                                                        font-size: 14px;
                                                         font-weight: 500;
                                                     }                                                    
                                                     table.bulk-pricing-table {
@@ -575,7 +662,7 @@ div[data-content-region="footer_before--global"]{
                                                                     border: 1px solid var(--blue-primary);
                                                                     text-align: left;
                                                                     width: 33.3333%;
-                                                                    font-size: 9px;
+                                                                    font-size: 14px;
                                                                     padding: 5px 10px 5px;
                                                                     color: #6E6E6E;
                                                                 }
@@ -586,7 +673,7 @@ div[data-content-region="footer_before--global"]{
                                                                 td {
                                                                     border-color: var(--blue-primary);
                                                                     text-align: left;
-                                                                    font-size: 9px;
+                                                                    font-size: 14px;
                                                                     padding: 5px 10px 5px;
                                                                     color: #6E6E6E;
                                                                 }
@@ -611,7 +698,7 @@ div[data-content-region="footer_before--global"]{
                                                         padding: 10px 15px;
                                                     }                                                    
                                                     .__paragraph {
-                                                        font-size: 9px;
+                                                        font-size: 14px;
                                                         font-weight: 500;
                                                     }
                                                 }
@@ -833,6 +920,103 @@ article.card{
                                         }
                                     }
                                 }
+                                #bulk-pricing-pdp {
+                                    .modal-content {
+                                        .modal-header {
+                                            display: flex;
+                                            justify-content: space-between;
+                                            border-bottom: none;
+                                            @media (min-width: 801px) {
+                                                margin-left: -30px;                                                        
+                                            }                                                    
+                                            .modal-header-title {
+                                                font-size: 14px;
+                                                font-weight: bold;
+                                                color: var(--green-primary);
+                                                border-bottom: 1px solid #31A480;
+                                                padding-bottom: 3px;
+                                            }                                                    
+                                            .icon {
+                                                transform: rotate(180deg);
+                                                cursor: pointer;
+                                                transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);                                                        
+                                                svg {
+                                                    fill: var(--green-primary);
+                                                }                                                        
+                                                &.collapsed {
+                                                    transform: rotate(0deg);
+                                                }
+                                            }
+                                        }                                                
+                                        .modal-body {
+                                            padding-top: 10px;
+                                            // Transición suave
+                                            max-height: 0;
+                                            overflow: hidden;
+                                            opacity: 0;
+                                            transition: max-height 0.4s ease-out, opacity 0.3s ease-out, padding 0.3s ease-out;
+                                            padding: 0 15px;                                                    
+                                            &.expanded {
+                                                max-height: 100%;
+                                                opacity: 1;
+                                                transition: max-height 0.5s ease-in, opacity 0.4s ease-in, padding 0.3s ease-in;
+                                                padding: 10px 15px;
+                                            }                                                    
+                                            .__paragraph {
+                                                font-size: 9px;
+                                                font-weight: 500;
+                                            }                                                    
+                                            table.bulk-pricing-table {
+                                                width: 100%;                                                        
+                                                thead {
+                                                    tr {
+                                                        th {
+                                                            background-color: #F0F0F0;
+                                                            border: 1px solid var(--blue-primary);
+                                                            text-align: left;
+                                                            width: 33.3333%;
+                                                            font-size: 9px;
+                                                            padding: 5px 10px 5px;
+                                                            color: #6E6E6E;
+                                                        }
+                                                    }
+                                                }                                                        
+                                                tbody {
+                                                    tr {
+                                                        td {
+                                                            border-color: var(--blue-primary);
+                                                            text-align: left;
+                                                            font-size: 9px;
+                                                            padding: 5px 10px 5px;
+                                                            color: #6E6E6E;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }                                                
+                                        .modal-footer {
+                                            text-align: left;
+                                            padding-left: 2.25rem;
+                                            border: none;
+                                            // Transición suave
+                                            max-height: 0;
+                                            overflow: hidden;
+                                            opacity: 0;
+                                            transition: max-height 0.4s ease-out, opacity 0.3s ease-out, padding 0.3s ease-out;
+                                            padding: 0 15px;                                                    
+                                            &.expanded {
+                                                max-height: 100%;
+                                                opacity: 1;
+                                                transition: max-height 0.5s ease-in, opacity 0.4s ease-in, padding 0.3s ease-in;
+                                                padding: 10px 15px;
+                                            }                                                    
+                                            .__paragraph {
+                                                font-size: 9px;
+                                                font-weight: 500;
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                         .productView-options{
@@ -1029,3 +1213,23 @@ body.supermarket-pageType--cart{
 //         }
 //     }
 // }
+
+@media (max-width: 800px) {
+    .navPages-action .icon {
+        display: inline-block;
+    }
+    #facetedSearch > a:nth-child(3){
+        background-color: var(--white-primary);
+        border: 2px solid var(--blue-primary);
+        color: var(--blue-primary);
+        transition: all .5s;
+        &:hover{
+            background-color: var(--blue-secondary);
+            color: var(--white-primary);
+        }
+    }
+}
+
+#faceted-search-container > div.sidebarBlock.sidebarBlock--recentlyViewed.sidebarBlock--mobileCollapsible{
+    display: none;
+}

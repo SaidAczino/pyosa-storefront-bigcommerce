@@ -10,6 +10,11 @@
         {{assignVar 'productWeigthlabel' this}}
     {{/if}}
 {{/each}}
+{{#each product.custom_fields}}
+    {{#if name '===' 'Peso de Empaque'}}
+        {{assignVar 'packageContent' value}}
+    {{/if}}
+{{/each}}
 <div class="productView"
     {{#if settings.data_tag_enabled}}
         data-event-type="product"
@@ -50,7 +55,7 @@
                         {{/each}}
                     {{/if}}
 
-                    {{#or product.can_purchase product.out_of_stock}}
+                    <!-- {{#or product.can_purchase product.out_of_stock}}
                     <div class="productView-stockLabel{{#if product.out_of_stock}} _outstock{{/if}}"
                         data-instock-message="{{lang 'products.instock'}}"
                         data-outstock-message="{{#if product.out_of_stock_message}}{{product.out_of_stock_message}}{{else}}{{lang 'products.sold_out'}}{{/if}}">
@@ -64,7 +69,7 @@
                             {{lang 'products.instock'}}
                         {{/if}}
                     </div>
-                    {{/or}}
+                    {{/or}} -->
 
                     {{#if product.brand}}
                     <h5 class="productView-brand">
@@ -112,6 +117,33 @@
                             {{> components/yotpo/ratings id=product.id show_write=true}}
                         {{/if}}
                     </div>
+
+                    <dl class="productView-info productView-info__important">
+                        <dt class="productView-info-name productView-info-name--sku sku-label"{{#unless product.sku}} style="display: none;"{{/unless}}>{{lang 'products.sku'}}</dt>
+                        <dd class="productView-info-value productView-info-value--sku" data-product-sku>{{product.sku}}</dd>
+                        {{#each product.custom_fields}}
+                            {{#if name '===' 'Empaque'}}
+                                <dt class="productView-info-name productView-info-name--weight">Presentación: {{value}}</dt>
+                            {{/if}}
+                        {{/each}}
+                        {{#all product.weight theme_settings.show_product_weight}}
+                            <dt class="productView-info-name productView-info-name--weight">{{lang 'products.weight'}}</dt>
+                            <!-- use the variable defined at the beginning 'productWeigthValue' and 'productWeigthlabel' -->
+                            <dd class="productView-info-value productView-info-value--weight" data-product-weight>
+                                <!-- {{product.weight}} -->
+                                {{#each product.custom_fields}}
+                                    {{#if name '===' 'Unidad de Medida'}}
+                                        {{#if value '===' 'KG'}}
+                                            {{getVar 'packageContent'}} {{value}}
+                                        {{/if}}
+                                        {{#if value '===' 'LB'}}
+                                            {{getVar 'packageContent'}} {{value}}
+                                        {{/if}}
+                                    {{/if}}
+                                {{/each}}
+                            </dd>
+                        {{/all}}
+                    </dl>
 
                     <div class="productView-price">
                         {{#if product.call_for_price}}
@@ -165,8 +197,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-
-                                                {{assignVar 'priceProduct' product.price.with_tax.value}}
+                                                {{assignVar 'priceProduct' product.price.without_tax.value}}
                                                 {{#each product.bulk_discount_rates}}
                                                     {{assignVar 'discountProductValue' discount.value}}
                                                     {{assignVar 'priceWithDiscount' (toFixed (divide (multiply (getVar 'priceProduct') (getVar 'discountProductValue') ) 100) 2)}}
@@ -398,11 +429,10 @@
                 {{/if}} -->
 
                 {{product.detail_messages}}
-                {{log product.detail_messages}}
 
                 <dl class="productView-info">
-                    <dt class="productView-info-name productView-info-name--sku sku-label"{{#unless product.sku}} style="display: none;"{{/unless}}>{{lang 'products.sku'}}</dt>
-                    <dd class="productView-info-value productView-info-value--sku" data-product-sku>{{product.sku}}</dd>
+                    <!-- <dt class="productView-info-name productView-info-name--sku sku-label"{{#unless product.sku}} style="display: none;"{{/unless}}>{{lang 'products.sku'}}</dt>
+                    <dd class="productView-info-value productView-info-value--sku" data-product-sku>{{product.sku}}</dd> -->
                     <dt class="productView-info-name productView-info-name--upc upc-label"{{#unless product.upc}} style="display: none;"{{/unless}}>{{lang 'products.upc'}}</dt>
                     <dd class="productView-info-value productView-info-value--upc" data-product-upc>{{product.upc}}</dd>
                     <dt class="productView-info-name productView-info-name--mpn mpn-label" {{#unless product.mpn}} style="display: none;"{{/unless}}>{{lang 'products.mpn'}}</dt>
@@ -417,10 +447,15 @@
                         <dt class="productView-info-name productView-info-name--availability">{{lang 'products.availability'}}</dt>
                         <dd class="productView-info-value productView-info-value--availability">{{product.availability}}</dd>
                     {{/if}}
-                    {{#all product.weight theme_settings.show_product_weight}}
-                        <dt class="productView-info-name productView-info-name--weight d-none">{{lang 'products.weight'}}</dt>
+                    <!-- {{#each product.custom_fields}}
+                        {{#if name '===' 'Empaque'}}
+                            <dt class="productView-info-name productView-info-name--weight">Presentación: {{value}}</dt>
+                        {{/if}}
+                    {{/each}} -->
+                    {{!-- #all product.weight theme_settings.show_product_weight}}
+                        <dt class="productView-info-name productView-info-name--weight">{{lang 'products.weight'}}</dt>
                         <!-- use the variable defined at the beginning 'productWeigthValue' and 'productWeigthlabel' -->
-                        <dd class="productView-info-value productView-info-value--weight d-none" data-product-weight>
+                        <dd class="productView-info-value productView-info-value--weight" data-product-weight>
                             <!-- {{product.weight}} -->
                             <!-- {{#filter custom_fields 'Unidad de Medida' property='name'}}
                                 {{#filter custom_fields 'KG' property='value'}}
@@ -432,15 +467,15 @@
                             {{#each product.custom_fields}}
                                 {{#if name '===' 'Unidad de Medida'}}
                                     {{#if value '===' 'KG'}}
-                                        {{getVar 'productWeigthValue'}} {{value}}
+                                        {{getVar 'packageContent'}} {{value}}
                                     {{/if}}
                                     {{#if value '===' 'LB'}}
-                                        {{getVar 'productWeigthValue'}} {{value}}
+                                        {{getVar 'packageContent'}} {{value}}
                                     {{/if}}
                                 {{/if}}
                             {{/each}}
                         </dd>
-                    {{/all}}
+                    {{/all --}}
                     {{#all product.width product.height product.depth theme_settings.show_product_dimensions}}
                         <dt class="productView-info-name productView-info-name--height">{{lang 'products.width'}}</dt>
                         <dd class="productView-info-value productView-info-value--height" data-product-width>
@@ -559,11 +594,7 @@
                                             </svg>
                                         </i>
                                     </button>
-                                    {{#each product.custom_fields}}
-                                        {{#if name '===' 'Peso de Empaque'}}
-                                            {{assignVar 'packageContent' value}}
-                                        {{/if}}
-                                    {{/each}}
+                                    
                                     <input class="form-input form-input--incrementTotal"
                                         id="qty[]"
                                         name="qty[]"
@@ -665,20 +696,29 @@
                                         <div class="pdp-customer_group_name d-none">{{customer.customer_group_name}}</div>
                                     {{/if}}
                                 {{/if}}
+
                                 <button id="form-action-addToCart" data-wait-message="{{lang 'products.adding_to_cart'}}" class="button button--primary" type="submit">
                                     {{#if product.pre_order}}{{lang 'products.pre_order'}}{{else}}{{lang 'products.add_to_cart'}}{{/if}}
                                 </button>
+
+                                <!-- Boton de solicitud muestra -->
+                                <a href="#" id="form-action-request-sample" class="button button--primary d-none" type="submit">
+                                    Solicitar muestra
+                                </a>
+                                {{#if customer}}
+                                    <div
+                                        data-pyosa-samples-product-id="{{product.id}}"
+                                        data-pyosa-samples-product-name="{{product.title}}"
+                                        data-pyosa-samples-product-sku="{{product.sku}}"
+                                    ></div>
+                                {{/if}}
+                                
                                 <div class="add-to-cart-wallet-buttons" data-add-to-cart-wallet-buttons>
                                     {{> components/common/wallet-buttons}}
                                 </div>
                                 <button id="form-action-addToCartLater" class="button button--primary" type="button" style="display:none">
                                     {{lang 'products.add_to_cart_later'}}
                                 </button>
-
-                                <!-- Boton de solicitud muestra -->
-                                <a href="#" id="form-action-request-sample" class="button button--primary" type="submit">
-                                    Solicitar muestra
-                                </a>
                             </div>
                             {{{snippet 'product_addtocart'}}}
                         {{/or}}
@@ -755,10 +795,15 @@
                     </li>
                 {{/or}}
                 {{#if settings.show_product_reviews}}
-                <li class="tab tab--reviews">
-                    <a class="tab-title productView-reviewTabLink" href="#tab-reviews">{{lang 'products.reviews.title'}}</a>
-                </li>
+                    <li class="tab tab--reviews">
+                        <a class="tab-title productView-reviewTabLink" href="#tab-reviews">{{lang 'products.reviews.title'}}</a>
+                    </li>
                 {{/if}}
+                <!-- Tab mercados -->
+                <li class="tab tab--markets">
+                    <a class="tab-title" href="#tab-markets">Mercados</a>
+                </li>
+                <!-- Tab archivos -->
                 <li class="tab tab--files {{#unless customer}}d-none{{/unless}}">
                     <a class="tab-title" href="#tab-files">Pdf descargables</a>
                 </li>
@@ -766,7 +811,7 @@
             <div class="tabs-contents">
                 {{#unless theme_settings.show_product_short_desc}}
                     <div class="tab-content is-active" id="tab-description">
-                        <h2 class="beautify__page-heading _hasToggle">{{lang 'products.description'}}</h2>
+                        <!-- <h2 class="beautify__page-heading _hasToggle">{{lang 'products.description'}}</h2> -->
                         <button class="button button--toggle is-open" data-toggle="ih__desc-{{product.id}}">
                             <span class="on">{{lang 'common.hide'}} <svg class="icon"><use xlink:href="#icon-close"></use></svg></span>
                             <span class="off">{{lang 'common.show'}} <svg class="icon"><use xlink:href="#icon-add"></use></svg></span>
@@ -775,6 +820,8 @@
                             {{{product.description}}}
                             {{{snippet 'product_description'}}}
                         </div>
+                        <br/>
+                        <p><strong>Las imágenes, colores y empaques representados son únicamente aproximaciones del producto final y se muestran con fines ilustrativos.</strong></p>
                     </div>
                 {{/unless}}
                     {{#if theme_settings.productpage_videos_position '===' 'tab'}}
@@ -827,7 +874,7 @@
                 {{#all product.custom_fields.length theme_settings.productpage_custom_fields_tab}}
                     {{#any (unless theme_settings.productpage_custom_fields_hide_special) (if product.custom_fields.length '>' specialCustomFields )}}
                         <div class="tab-content" id="tab-addition">
-                            <h2 class="beautify__page-heading _hasToggle">{{theme_settings.productpage_custom_fields_tab_title}}</h2>
+                            <!-- <h2 class="beautify__page-heading _hasToggle">{{theme_settings.productpage_custom_fields_tab_title}}</h2> -->
                             <button class="button button--toggle is-open" data-toggle="ih__addition-{{product.id}}">
                                 <span class="on">{{lang 'common.hide'}} <svg class="icon"><use xlink:href="#icon-close"></use></svg></span>
                                 <span class="off">{{lang 'common.show'}} <svg class="icon"><use xlink:href="#icon-add"></use></svg></span>
@@ -841,8 +888,10 @@
                                                 {{else}}
                                                     <tr class="productView-info-row--cf{{pascalcase name}}">
                                                         {{#unless name 'Usos y Aplicaciones'}}
-                                                            <td><div class="productView-info-name productView-info-name--cf{{pascalcase name}}">{{name}}:</div></td>
-                                                            <td><div class="productView-info-value productView-info-value--cf{{pascalcase name}}">{{{value}}}</div></td>
+                                                            {{#unless name 'Mercados'}}
+                                                                <td><div class="productView-info-name productView-info-name--cf{{pascalcase name}}">{{name}}:</div></td>
+                                                                <td><div class="productView-info-value productView-info-value--cf{{pascalcase name}}">{{{value}}}</div></td>
+                                                            {{/unless}}
                                                         {{/unless}}
                                                     </tr>
                                                 {{/startsWith}}
@@ -875,7 +924,7 @@
                 {{/if}}
                 {{#or in_development theme_settings.productpage_delivery_tab}}
                     <div class="tab-content" id="tab-return">
-                        <h2 class="beautify__page-heading _hasToggle">{{theme_settings.productpage_delivery_tab_title}}</h2>
+                        <!-- <h2 class="beautify__page-heading _hasToggle">{{theme_settings.productpage_delivery_tab_title}}</h2> -->
                         <button class="button button--toggle is-open" data-toggle="ih__return-{{product.id}}">
                             <span class="on">{{lang 'common.hide'}} <svg class="icon"><use xlink:href="#icon-close"></use></svg></span>
                             <span class="off">{{lang 'common.show'}} <svg class="icon"><use xlink:href="#icon-add"></use></svg></span>
@@ -979,8 +1028,31 @@
                     </div>
                 </div>
                 {{/if}}
+                <div class="tab-content" id="tab-markets">
+                    <button class="button button--toggle is-open" data-toggle="ih__reviews-{{product.id}}">
+                        <span class="on">{{lang 'common.hide'}} <svg class="icon"><use xlink:href="#icon-close"></use></svg></span>
+                        <span class="off">{{lang 'common.show'}} <svg class="icon"><use xlink:href="#icon-add"></use></svg></span>
+                    </button>
+                    <div class="productView-description-tabContent is-open" id="ih__reviews-{{product.id}}">
+                        <table class="productView-addition-table table">
+                            <tbody class="table-tbody">
+                                {{#each product.custom_fields}}
+                                    {{#startsWith '__' name}}
+                                    {{else}}
+                                        <tr class="productView-info-row--cf{{pascalcase name}}">
+                                            <!-- <td><div class="productView-info-name productView-info-name--cf{{pascalcase name}}">{{name}}:</div></td> -->
+                                            {{#if name 'Mercados'}}
+                                                <td><div class="productView-info-value productView-info-value--cf{{pascalcase name}}">{{{value}}}</div></td>
+                                            {{/if}}
+                                        </tr>
+                                    {{/startsWith}}
+                                {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
                 <div class="tab-content {{#unless customer}}d-none-important{{/unless}}" id="tab-files">
-                    <h2 class="beautify__page-heading _hasToggle">PDF descargables</h2>
+                    <!-- <h2 class="beautify__page-heading _hasToggle">PDF descargables</h2> -->
                     <button class="button button--toggle is-open" data-toggle="ih__reviews-{{product.id}}">
                         <span class="on">{{lang 'common.hide'}} <svg class="icon"><use xlink:href="#icon-close"></use></svg></span>
                         <span class="off">{{lang 'common.show'}} <svg class="icon"><use xlink:href="#icon-add"></use></svg></span>

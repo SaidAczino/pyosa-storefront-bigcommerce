@@ -30,28 +30,28 @@
                         <li class="navPage-subMenu-item">
                             <a class="navPage-subMenu-action" href="{{urls.account.orders.all}}">{{lang 'account.nav.orders'}}</a>
                         </li>
-                        {{#if settings.returns_enabled}}
+                        <!-- {{#if settings.returns_enabled}}
                             <li class="navPage-subMenu-item">
                                 <a class="navPage-subMenu-action" href="{{urls.account.returns}}">{{lang 'account.nav.returns'}}</a>
                             </li>
-                        {{/if}}
-                        <li class="navPage-subMenu-item">
+                        {{/if}} -->
+                        <!-- <li class="navPage-subMenu-item">
                             <a class="navPage-subMenu-action" href="{{urls.account.inbox}}">{{lang 'account.mobile_nav.messages'}}</a>
-                        </li>
+                        </li> -->
                         <li class="navPage-subMenu-item">
                             <a class="navPage-subMenu-action" href="{{urls.account.addresses}}">{{lang 'account.nav.addresses'}}</a>
                         </li>
-                        {{#if settings.show_payment_methods}}
+                        <!-- {{#if settings.show_payment_methods}}
                             <li class="navPage-subMenu-item">
                                 <a class="navPage-subMenu-action" href="{{urls.account.payment_methods.all}}">{{lang 'account.nav.payment_methods'}}</a>
                             </li>
-                        {{/if}}
-                        <li class="navPage-subMenu-item">
+                        {{/if}} -->
+                        <!-- <li class="navPage-subMenu-item">
                             <a class="navPage-subMenu-action" href="{{urls.account.wishlists.all}}">{{lang 'account.mobile_nav.wishlists'}}</a>
-                        </li>
-                        <li class="navPage-subMenu-item">
+                        </li> -->
+                        <!-- <li class="navPage-subMenu-item">
                             <a class="navPage-subMenu-action" href="{{urls.account.recent_items}}">{{lang 'account.nav.recently_viewed'}}</a>
-                        </li>
+                        </li> -->
                         <li class="navPage-subMenu-item">
                             <a class="navPage-subMenu-action" href="{{urls.account.details}}">{{lang 'account.nav.settings'}}</a>
                         </li>
@@ -117,12 +117,13 @@
     </ul>
 
     <!-- Below this line, nothing will appear until you remove the d-none class -->
-    <ul class="navPages-list navPages-list--user d-none">
+    <ul class="navPages-list navPages-list--user">
         {{#or customer (unless settings.hide_price_from_guests)}}
         {{#if currency_selector.currencies.length '>' 1}}
             <li class="navPages-item">
                 <a class="navPages-action has-subMenu" href="#" data-collapsible="navPages-currency" aria-controls="navPages-currency" aria-expanded="false">
-                    {{{lang 'common.currency' code=currency_selector.active_currency_code}}} <svg class="icon"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-bs-arrow"></use></svg>
+                    {{{lang 'common.currency' code=currency_selector.active_currency_code}}} 
+                    <svg class="icon"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-bs-arrow"></use></svg>
                 </a>
                 <div class="navPage-subMenu" id="navPages-currency" aria-hidden="true" tabindex="-1">
                     <ul class="navPage-subMenu-list">
