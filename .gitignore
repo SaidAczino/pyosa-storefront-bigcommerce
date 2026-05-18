@@ -14,7 +14,6 @@ Thumbs.db
 
 # BigCommerce Stencil
 secrets.stencil.json
-config.stencil.json
 stencil_context/
 parsed/
 
