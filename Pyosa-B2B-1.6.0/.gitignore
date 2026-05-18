@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Built assets
+assets/dist/
+
+# Source maps
+*.map
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# BigCommerce Stencil
+secrets.stencil.json
+config.stencil.json
+stencil_context/
+parsed/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
